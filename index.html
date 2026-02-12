@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: url("bg.jpg") no-repeat center center/cover;
+            position: relative;
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 0;
+        }
+
+        h1 {
+            color: white;
+            font-size: 26px;
+            text-align: center;
+            margin-bottom: 30px;
+            z-index: 1;
+            padding: 0 15px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px pink; }
+            to { text-shadow: 0 0 20px red; }
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            z-index: 1;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:active {
+            transform: scale(1.2);
+        }
+
+        #noBtn {
+            background-color: #444;
+            color: white;
+            position: absolute;
+        }
+
+        #message {
+            margin-top: 25px;
+            font-size: 20px;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+            z-index: 1;
+            font-weight: bold;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Will You Be My Valentine? 💕</h1>
+
+    <button id="yesBtn" class="btn">Yes</button>
+    <button id="noBtn" class="btn">No</button>
+
+    <div id="message"></div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const message = document.getElementById("message");
+
+        let noClickCount = 0;
+
+        function moveNoButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 60);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function handleNoAction() {
+            noClickCount++;
+
+            if (noClickCount === 1) {
+                message.innerText = "dont you dare 😏";
+            } else {
+                message.innerText = "sayyy yes chup chap 😌";
+            }
+
+            moveNoButton();
+        }
+
+        noBtn.addEventListener("click", handleNoAction);
+        noBtn.addEventListener("mouseover", handleNoAction);
+        noBtn.addEventListener("touchstart", handleNoAction);
+
+        yesBtn.addEventListener("click", function() {
+            message.innerText = "thankyou . bubuuu i love you always n forever ❤️";
+        });
+
+        moveNoButton();
+
+        /* Floating hearts */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+</body>
+</html>
